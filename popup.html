@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { 
+      width: 300px; 
+      height: 250px;
+      margin: 0;
+      background: #2b2b2b; 
+      display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* 1. TOP HEADER */
+    header {
+      background: #222;
+      padding: 8px 15px;
+      border-bottom: 1px solid #444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 20px;
+    }
+
+    .site-name {
+      color: #aaa;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    #status {
+      font-size: 10px;
+      color: #00b894; /* Green */
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    /* 2. MIDDLE TEXT AREA (Grows to fill space) */
+    textarea {
+      flex: 1; /* This makes it take up all available space */
+      background: #2b2b2b;
+      color: #ffeaa7; /* Soft Yellow */
+      border: none;
+      padding: 15px;
+      resize: none;
+      font-size: 14px;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    textarea::placeholder {
+      color: #555;
+      font-style: italic;
+    }
+
+    /* 3. BOTTOM FOOTER */
+    footer {
+      background: #222;
+      padding: 8px;
+      text-align: right;
+      border-top: 1px solid #444;
+      height: 20px;
+    }
+
+    #manage-btn {
+      background: none;
+      border: none;
+      color: #888;
+      cursor: pointer;
+      font-size: 11px;
+      text-decoration: underline;
+    }
+    #manage-btn:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="site-name" id="domain-label">Loading...</span>
+    <span id="status">Saved</span>
+  </header>
+
+  <textarea id="note-area" placeholder="Write a note for this site..."></textarea>
+
+  <footer>
+    <button id="manage-btn">See All Notes</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
